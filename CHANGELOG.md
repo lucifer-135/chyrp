@@ -130,6 +130,9 @@
   like the other edit actions. Before, it logged a PHP warning and went to
   Manage → Posts
   ([#855](https://github.com/chyrp/chyrp/issues/855)).
+- Updating a File post with a form that leaves out the caption keeps the
+  caption. Before, it was cleared, and PHP logged a warning
+  ([#850](https://github.com/chyrp/chyrp/issues/850)).
 
 ### Other changes
 
