@@ -327,6 +327,12 @@
   `javascript:` address, since that's how a bookmarklet works
   ([#865](https://github.com/chyrp/chyrp/issues/865)).
 
+### Contributors
+
+Thanks to [Shivansh Gautam](https://github.com/lucifer-135) for #908, #909, #910
+and #911.
+Thanks to @Henry-lge for #913, their first contribution to Chyrp.
+
 ## 2.21.0 — 2026-12-25
 
 ### Fixes
