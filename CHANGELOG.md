@@ -82,6 +82,9 @@
 
 ### Fixes
 
+- Stardust shows the label of the button that hides a message as text. A
+  translation with `<` or `&` in it became markup
+  ([#887](https://github.com/chyrp/chyrp/issues/887)).
 - With clean URLs, the IDs of comments in the comment feeds have a single slash
   before the comment's part, not two. The IDs are new, so feed readers may show
   existing comments as new once
@@ -329,8 +332,8 @@
 
 ### Contributors
 
-Thanks to [Shivansh Gautam](https://github.com/lucifer-135) for #908, #909, #910
-and #911.
+Thanks to [Shivansh Gautam](https://github.com/lucifer-135) for #908, #909, #910,
+#911 and #912.
 Thanks to @Henry-lge for #913, their first contribution to Chyrp.
 
 ## 2.21.0 — 2026-12-25
