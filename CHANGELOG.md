@@ -130,6 +130,10 @@
   like the other edit actions. Before, it logged a PHP warning and went to
   Manage → Posts
   ([#855](https://github.com/chyrp/chyrp/issues/855)).
+- A page that isn't found no longer logs "Calling http_response_code() after
+  header('HTTP/...') has no effect" on PHP 8.6 when the theme has no 404 page.
+  Chyrp's core leaves the status line, with its protocol, to the web server
+  ([#814](https://github.com/chyrp/chyrp/issues/814)).
 
 ### Other changes
 
