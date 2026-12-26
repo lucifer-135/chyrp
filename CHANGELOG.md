@@ -72,25 +72,41 @@
   members become posts for registered users, or drafts if they were
   scheduled. Tags go to the Tags module, without Ghost's internal `#` tags.
   Authors are matched to you or to a user with the same e-mail address, or
-  added as new users. Ghost leaves its own address out of exported posts;
-  the form asks for it and puts it back, so links and images keep working
-  ([#890](https://github.com/chyrp/chyrp/issues/890)).
+  added as new users. A post's or page's feature image goes at the top, with
+  its alt text and caption, unless Ghost hid it. Ghost leaves its own address
+  out of exported posts, and Ghost 1 to 3 point to their images and files as
+  `/content/…`; the form asks for the old address and puts it back, so links
+  and images keep working. Other links starting with `/` stay as they are
+  ([#890](https://github.com/chyrp/chyrp/issues/890),
+  [#914](https://github.com/chyrp/chyrp/issues/914)).
 
 ### Fixes
 
 - Stardust shows the label of the button that hides a message as text. A
   translation with `<` or `&` in it became markup
   ([#887](https://github.com/chyrp/chyrp/issues/887)).
+- With clean URLs, the IDs of comments in the comment feeds have a single slash
+  before the comment's part, not two. The IDs are new, so feed readers may show
+  existing comments as new once
+  ([#900](https://github.com/chyrp/chyrp/issues/900)).
 - Extend → Modules draws the lines between modules that conflict and between a
   module and the ones it depends on again. They hadn't been drawn since 2.6.0,
   which moved to jQuery 3. The side menu stays clickable under them, and on
   narrow screens, where the two lists are stacked, they aren't drawn
   ([#879](https://github.com/chyrp/chyrp/issues/879)).
+- `/?action=cookies_notification` is a 404 page like other unknown addresses.
+  It was an empty page, because the function that shows the cookie notice
+  could be called as an action
+  ([#893](https://github.com/chyrp/chyrp/issues/893)).
 - When enabling or disabling an extension by dragging it on Extend fails, it
   goes back to the list it came from. Before, it always went to Disabled, even
   when it was still enabled, and on Modules copies of it were left in the
   other modules' hidden dependency lists
   ([#880](https://github.com/chyrp/chyrp/issues/880)).
+- Submission refuses an article when the Terms of Submission weren't accepted.
+  Before, only the browser checked the box, so a script could leave it out. A
+  theme with its own `forms/post/submit` has to send `confirm_tos` too
+  ([#886](https://github.com/chyrp/chyrp/issues/886)).
 - Stardust's canonical link names the page's real address, which search
   engines take as the one to show. With clean URLs, a post's link was its
   bare slug and a page's its slug and a space, and every other page named
@@ -99,6 +115,17 @@
   ending in `/`. A page whose address isn't clear (one with a query string,
   any list with dirty URLs, or a page that isn't found) has no canonical link
   ([#905](https://github.com/chyrp/chyrp/issues/905)).
+- The Tags module's page of all tags says that there aren't any tags yet on a
+  site where nothing is tagged. Before, it was empty
+  ([#899](https://github.com/chyrp/chyrp/issues/899)).
+- Author pages (`/author/name/`) work on Stardust. They answered an error
+  page since Stardust became the default theme. They show the author's name,
+  bio and website, and their posts that the visitor may see, a page at a time.
+  Users who haven't been approved yet have no author page
+  ([#898](https://github.com/chyrp/chyrp/issues/898)).
+- Chyrp installs and runs on MySQL 8 without a table prefix. Every query quotes
+  the names of Chyrp's tables now, since MySQL 8 reserves the word `groups`
+  ([#752](https://github.com/chyrp/chyrp/issues/752)).
 
 ### Other changes
 
@@ -130,6 +157,9 @@
 - `Route` has the request's query string, without the `?`, in `$query`
   (`route.query` in templates). `$request` drops it except on the home page.
   Both are what the visitor sent, so escape them before printing them.
+- `pages/author` gets the author's posts as `posts`, a `Paginator` like the
+  index's, beside `author`. The page title is the author's full name, or the
+  login if that's empty.
 
 - Importing from Ghost calls `import_ghost_post` and `import_ghost_page` with
   Ghost's post, which has its public tags' names in `tags`, the new post or
@@ -299,6 +329,12 @@
   addresses when that module is on, and the bookmarklet link stays a
   `javascript:` address, since that's how a bookmarklet works
   ([#865](https://github.com/chyrp/chyrp/issues/865)).
+
+### Contributors
+
+Thanks to [Shivansh Gautam](https://github.com/lucifer-135) for #908, #909, #910
+and #911.
+Thanks to @Henry-lge for #913, their first contribution to Chyrp.
 
 ## 2.21.0 — 2026-12-25
 
