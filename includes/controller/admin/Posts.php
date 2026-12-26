@@ -155,6 +155,9 @@
          * Updates a post when the form is submitted.
          */
         public function update_post() {
+            if (empty($_POST['id']))
+                error(__('No ID Specified'), __('An ID is required to edit a post.'), array(), 400);
+
             $post = new Post($_POST['id'], array("drafts" => true));
 
             if (isset($_POST['publish']))
