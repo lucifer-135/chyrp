@@ -126,6 +126,10 @@
 - Chyrp installs and runs on MySQL 8 without a table prefix. Every query quotes
   the names of Chyrp's tables now, since MySQL 8 reserves the word `groups`
   ([#752](https://github.com/chyrp/chyrp/issues/752)).
+- `/admin/?action=update_post` without a post's ID answers "No ID Specified",
+  like the other edit actions. Before, it logged a PHP warning and went to
+  Manage → Posts
+  ([#855](https://github.com/chyrp/chyrp/issues/855)).
 
 ### Other changes
 

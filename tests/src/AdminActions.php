@@ -17,7 +17,7 @@ final class AdminActions {
             'write_post'         => ['200 Write', '403 Access Denied'],
             'add_post'           => ['403 Access Denied', '403 Access Denied'],
             'edit_post'          => ['400 No ID Specified', '400 No ID Specified'],
-            'update_post'        => ['302 /admin/?action=manage_posts', '302 /admin/?action=manage_posts'],
+            'update_post'        => ['400 No ID Specified', '400 No ID Specified'],
             'delete_post'        => ['400 No ID Specified', '400 No ID Specified'],
             'destroy_post'       => ['400 No ID Specified', '400 No ID Specified'],
             'manage_posts'       => ['200 Manage Posts', '403 Access Denied'],
