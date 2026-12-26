@@ -918,7 +918,7 @@ br#after_options { display: none; }
 
 .io-export { display: grid; gap: 1.5rem; }
 @media (min-width: 1024px) {
-    .io-export { grid-template-columns: minmax(0, 44rem) 18rem; gap: 3rem; align-items: start; }
+    .io-export { grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: start; }
     .io-summary { position: sticky; top: 1rem; }
 }
 .io-form fieldset.io-list { margin-bottom: 1.5rem; }
@@ -1129,8 +1129,8 @@ nav.page-tabs { margin-bottom: 1.5rem; }
 /* @group Layouts */
 body { --chyrp-form-width: calc(15rem + 1.5rem + 40rem); }
 @media (min-width: 800px) {
-    .layout-row :is(.io-intro, .io-accordion) { max-width: var(--chyrp-form-width); margin-inline: auto; }
-    .layout-side .menu-side-main :is(.io-intro, .io-accordion) { max-width: var(--chyrp-form-width); }
+    .layout-row :is(.io-intro, .io-accordion, .io-export) { max-width: var(--chyrp-form-width); margin-inline: auto; }
+    .layout-side .menu-side-main :is(.io-intro, .io-accordion, .io-export) { max-width: var(--chyrp-form-width); }
     .layout-side .menu-side-main > :is(p, h2, h3):not(.message) { max-width: 46rem; }
     .layout-side .menu-side-main form.split fieldset > :is(p:not(.message), .field) {
         max-width: 40rem;
@@ -1151,12 +1151,6 @@ body { --chyrp-form-width: calc(15rem + 1.5rem + 40rem); }
     .layout-side .menu-side-main form.split fieldset > .field > .label { display: block; }
     .layout-side .menu-side-main form.delete blockquote { margin-inline: 0; }
     .layout-side .menu-side-main td.center[colspan] { text-align: start; }
-}
-@media (min-width: 1024px) {
-    .layout-row .io-export { justify-content: center; }
-}
-@media (min-width: 800px) and (max-width: 1023px) {
-    .layout-row .io-export { max-width: 44rem; margin-inline: auto; }
 }
 /* @end */
 
